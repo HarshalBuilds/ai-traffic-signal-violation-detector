@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Signal Rule Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI-Based Traffic Signal Rule Detector System</h1>
+    <p class="subtitle">
+        Ensuring Pedestrian Safety Through Intelligent Traffic Monitoring
+    </p>
+
+    <!-- Status Cards -->
+    <div class="card">
+        <div class="status-grid">
+            <div class="status green">
+                <span class="badge">Status</span>
+                <div class="big-text" id="systemStatus">Active</div>
+                <p>System Running</p>
+            </div>
+            <div class="status red">
+                <span class="badge">Today</span>
+                <div class="big-text" id="violationCount">0</div>
+                <p>Violations Detected</p>
+            </div>
+            <div class="status blue">
+                <span class="badge">Camera</span>
+                <div class="big-text" id="cameraStatus">Live</div>
+                <p>Camera Feed</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera + Violations History Section -->
+    <div class="card">
+        <div class="monitor-grid">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <h3>Live Camera View</h3>
+                <div class="camera-box">
+                    <!-- AI Detection Camera Stream -->
+                    <img id="camera" src="http://127.0.0.1:5000/video" alt="Camera Feed">
+                    <!-- Fallback message overlay -->
+                    <div id="cameraOverlay" class="camera-overlay" style="display: none;">
+                        <p>Connecting to camera...</p>
+                    </div>
+                    <!-- Full Screen Button -->
+                    <button id="fullscreenBtn" class="fullscreen-btn" title="Full Screen">
+                        ⛶
+                    </button>
+                </div>
+            </div>
+
+            <!-- Violations History -->
+            <div class="history-section">
+                <h3>Violations History</h3>
+                <div class="history-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Vehicle</th>
+                                <th>Image</th>
+                            </tr>
+                        </thead>
+                        <tbody id="violationList">
+                            <!-- Real-time entries will come here -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn clear-btn" onclick="clearViolations()">Clear Records</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+        <h2>System Controls</h2>
+        <div class="button-grid">
+            <button class="btn green-btn" onclick="startDetection()">Start Detection</button>
+            <button class="btn blue-btn" onclick="refreshViolations()">Refresh Records</button>
+            <button class="btn purple-btn" onclick="showAbout()">About System</button>
+            <button class="btn teal-btn" onclick="exportData()">Export Data</button>
+        </div>
+    </div>
+
+    <!-- System Overview -->
+    <div class="card">
+        <h2>System Overview</h2>
+        <p>
+            This system detects traffic signal violations, where vehicles stop on zebra crossings during red signals. 
+            It uses camera-based AI (YOLOv8) to detect vehicles and identify zebra crossing violations in real-time.
+            When a violation is detected, the system captures the vehicle image and logs the violation with timestamp.
+        </p>
+    </div>
+
+    <footer>
+        Developed by: Ajinkya Bawaskar, Sarthak Phoke, Sanskruti Katole <br>
+        Department: AI&ML, CSMSS 
+    </footer>
+
+</div>
+
+<!-- About Modal -->
+<div id="aboutModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>About This System</h2>
+        <p><strong>AI Traffic Signal Rule Detector</strong></p>
+        <p>Version: 1.0.0</p>
+        <p>This system uses:</p>
+        <ul>
+            <li>YOLOv8 for vehicle detection</li>
+            <li>OpenCV for image processing</li>
+            <li>Flask for backend API</li>
+            <li>Real-time streaming with MJPEG</li>
+        </ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

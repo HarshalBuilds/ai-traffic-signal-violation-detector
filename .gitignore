@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+
+# Node
+node_modules/
+npm-debug.log
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Model files (large - recommend using Git LFS)
+*.pt
+*.pth
+*.h5
+
+# Data files
+violations.json
+*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
